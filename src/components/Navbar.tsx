@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -73,8 +74,8 @@ const Navbar = () => {
           <Button variant="ghost" size="icon" onClick={toggleTheme}>
             {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
-          <Button variant="hero" size="sm" className="hidden md:inline-flex">
-            Admin Login
+          <Button variant="hero" size="sm" className="hidden md:inline-flex" asChild>
+            <Link to="/admin-login">Admin Login</Link>
           </Button>
           <Button
             variant="ghost"
@@ -99,8 +100,8 @@ const Navbar = () => {
               {link.label}
             </button>
           ))}
-          <Button variant="hero" size="sm" className="mt-2">
-            Admin Login
+          <Button variant="hero" size="sm" className="mt-2" asChild>
+            <Link to="/admin-login">Admin Login</Link>
           </Button>
         </div>
       )}
